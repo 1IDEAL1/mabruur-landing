@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee6d8">
+  <meta name="description" content="MABRUUR — минималистичная уличная одежда на каждый день.">
+  <title>MABRUUR — everyday uniform</title>
+  <style>
+    :root {
+      --paper: #eee6d8;
+      --ink: #38342e;
+      --muted: #82796d;
+      --line: rgba(67, 59, 49, .24);
+      --accent: #a18d72;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .grain {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    }
+    header {
+      position: absolute; top: 0; left: 0; width: 100%; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 5vw; font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .wordmark { font-weight: 700; font-size: 14px; letter-spacing: .28em; }
+    .edition { color: var(--muted); }
+    main { position: relative; }
+    .hero {
+      min-height: 100svh; display: grid; place-items: center; position: relative;
+      padding: 130px 24px 90px; isolation: isolate;
+    }
+    .copy {
+      width: min(670px, 78vw); text-align: center; position: relative; z-index: 1;
+      opacity: 0; transform: translateY(22px);
+      animation: arrive 1.5s cubic-bezier(.2,.7,.2,1) .25s forwards;
+    }
+    .eyebrow {
+      font-size: 9px; letter-spacing: .34em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 34px;
+    }
+    h1 {
+      font-size: clamp(29px, 4.1vw, 55px); line-height: 1.23; font-weight: 400;
+      letter-spacing: -.045em; margin: 0 auto; max-width: 720px;
+    }
+    .hero-bottom {
+      position: absolute; bottom: 34px; left: 5vw; right: 5vw;
+      display: flex; justify-content: space-between; color: var(--muted);
+      font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .ornament {
+      position: absolute; z-index: 0; width: min(30vw, 390px); height: auto;
+      opacity: .68; color: var(--accent); pointer-events: none;
+    }
+    .ornament.left { left: -3.5vw; top: 21%; transform: rotate(-12deg); }
+    .ornament.right { right: -3vw; bottom: 12%; transform: rotate(168deg); }
+    .ornament path, .ornament circle { fill: none; stroke: currentColor; stroke-width: .8; }
+    .second {
+      min-height: 78svh; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; padding: 110px 24px;
+      border-top: 1px solid var(--line); position: relative;
+    }
+    .second .note {
+      color: var(--muted); font-size: 10px; letter-spacing: .2em;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .telegram-card { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .telegram-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 17px 25px; border: 1px solid var(--ink); border-radius: 2px;
+      color: var(--paper); background: var(--ink); text-decoration: none;
+      font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .telegram-link:hover { background: transparent; color: var(--ink); transform: translateY(-3px); }
+    .telegram-link svg { width: 17px; height: 17px; fill: currentColor; flex: 0 0 auto; }
+    .handle { color: var(--muted); font-size: 12px; letter-spacing: .12em; }
+    footer {
+      padding: 22px 5vw; border-top: 1px solid var(--line); display: flex;
+      justify-content: space-between; color: var(--muted); font-size: 9px;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes arrive { to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 650px) {
+      header { padding: 22px 6vw; }
+      .edition { display: flex; }
+      .copy { width: min(88vw, 520px); }
+      .eyebrow { margin-bottom: 25px; }
+      .ornament { width: 48vw; opacity: .42; }
+      .ornament.left { left: -18vw; top: 17%; }
+      .ornament.right { right: -18vw; bottom: 13%; }
+      .hero-bottom { left: 6vw; right: 6vw; bottom: 25px; font-size: 8px; }
+      .second { min-height: 72svh; }
+      footer { padding: 20px 6vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .copy { opacity: 1; transform: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header>
+    <div class="wordmark">MABRUUR</div>
+    <div class="edition">Independent streetwear · Everyday pieces</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="О бренде">
+      <svg class="ornament left" viewBox="0 0 360 520" aria-hidden="true">
+        <path d="M22 492C95 435 41 355 112 300S206 236 164 170 91 89 146 28"/>
+        <path d="M10 450C80 414 72 350 135 315s111-64 75-123-73-91-30-154"/>
+        <path d="M35 500c42-62 111-59 130-124s-15-102 44-143 92-83 70-145"/>
+        <path d="M90 480c-8-58 45-79 84-87s69-44 51-91-3-80 54-109"/>
+        <path d="M120 45c-30 47-8 76 25 95s41 49 15 75-64 20-67 58 29 53 60 43"/>
+        <path d="M205 22c-39 49-20 89 16 117s42 68 8 96-81 27-85 76 34 71 78 54"/>
+        <path d="M270 65c-48 38-42 84-4 115s35 73-3 100-75 50-54 93"/>
+        <circle cx="146" cy="28" r="5"/><circle cx="276" cy="65" r="4"/>
+      </svg>
+      <svg class="ornament right" viewBox="0 0 360 520" aria-hidden="true">
+        <path d="M22 492C95 435 41 355 112 300S206 236 164 170 91 89 146 28"/>
+        <path d="M10 450C80 414 72 350 135 315s111-64 75-123-73-91-30-154"/>
+        <path d="M35 500c42-62 111-59 130-124s-15-102 44-143 92-83 70-145"/>
+        <path d="M90 480c-8-58 45-79 84-87s69-44 51-91-3-80 54-109"/>
+        <path d="M120 45c-30 47-8 76 25 95s41 49 15 75-64 20-67 58 29 53 60 43"/>
+        <path d="M205 22c-39 49-20 89 16 117s42 68 8 96-81 27-85 76 34 71 78 54"/>
+        <path d="M270 65c-48 38-42 84-4 115s35 73-3 100-75 50-54 93"/>
+        <circle cx="146" cy="28" r="5"/><circle cx="276" cy="65" r="4"/>
+      </svg>
+      <div class="copy">
+        <div class="eyebrow">Quiet form · Daily uniform</div>
+        <h1>Минималистичная уличная одежда для тех, кто не объясняет свой стиль. Каждая вещь сделана так, чтобы носить её каждый день и не думать дважды. Никаких лишних деталей, только форма, ткань и посадка. Одеваешься — и просто идёшь.</h1>
+      </div>
+      <div class="hero-bottom"><span>Less, but considered</span><span>Scroll to discover ↓</span></div>
+    </section>
+
+    <section class="second">
+      <div class="reveal telegram-card">
+        <div class="note">Продолжение — в нашем Telegram</div>
+        <a class="telegram-link" href="https://t.me/mabruuR_r" target="_blank" rel="noopener noreferrer" aria-label="Перейти в Telegram-канал MABRUUR">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.4 18.6 19c-.2 1-.8 1.2-1.6.7l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13.2l-4.4-1.4c-1-.3-1-1 .2-1.5L20.2 3.8c.8-.3 1.7.2 1.5.6Z"/></svg>
+          Перейти в Telegram
+        </a>
+        <div class="handle">@mabruuR_r</div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>MABRUUR — 2026</span><span>Made for every day</span></footer>
+  <script>
+    const reveal = document.querySelector('.reveal');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        reveal.classList.add('visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.22 });
+    observer.observe(reveal);
+  </script>
+</body>
+</html>
